@@ -2,29 +2,29 @@ using UnityEngine;
 
 public class Problem1 : MonoBehaviour
 {
-    [SerializeField] public float speed = 30f; // Speed of the object
-    [SerializeField] public float PointoStop = 40f;
+    public float speed = 8f; // Speed of the object
+    public float PointoStop = 40f;
+    private float timePassed = 0f;
     public bool Stoped = false;
-
-    private void Start()
-    {
-        Debug.Log("Object started moving at speed: " + speed);
-
-
-    }
 
     void Update()
     {
+        if (Stoped)
+        {
+            return;
+        }
+
         if (transform.position.x < PointoStop)
         {
-            transform.Translate(Vector3.forward * speed * Time.deltaTime);
+            timePassed += Time.deltaTime;
+            transform.Translate(Vector3.right * speed * Time.deltaTime);
         }
         else
         {
-            speed = 0; // Stop the object when it reaches the point
+            transform.position = new Vector3(PointoStop, transform.position.y, transform.position.z);
             Stoped = true;
 
-            Debug.Log("Object has stopped at the point: " + PointoStop + " after " + Time.time + " seconds.");
+            Debug.Log("El objeto se ha detenido en el punto: " + PointoStop + " despues de " + timePassed + " segundos.");
         }
     }
 }
